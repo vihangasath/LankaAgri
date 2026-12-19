@@ -1,0 +1,21 @@
+:root { --green: #2f6f3e; --bg: #f6f7f2; --card: #fff; --line: #dfe3d6; --text: #1d2a1f; --warn: #a15c00; --bad: #a12a2a; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 "Noto Sans", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+main { max-width: 640px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.3rem; margin: 0; } h2 { font-size: 1.1rem; margin: 0 0 8px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+select, button { font: inherit; min-height: 48px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+button.lang { min-width: 48px; } button.active { background: var(--green); color: #fff; border-color: var(--green); }
+.langs { display: flex; gap: 6px; }
+.strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: .8rem; }
+.strip div { background: var(--bg); border-radius: 6px; padding: 6px 2px; }
+.muted { color: #5b665d; font-size: .85rem; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: .8rem; border: 1px solid currentColor; }
+.badge.recommended { color: var(--green); } .badge.possible { color: var(--warn); }
+.badge.not_recommended { color: var(--bad); } .badge.not_covered { color: #5b665d; }
+.crop { display: block; text-decoration: none; color: inherit; } .crop + .crop { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+.hint { background: #fff4e0; border-left: 4px solid var(--warn); padding: 6px 10px; margin: 8px 0; border-radius: 4px; }
+.disclaimer { font-size: .85rem; color: #5b665d; border-top: 1px solid var(--line); margin-top: 16px; padding-top: 8px; }
+table { width: 100%; border-collapse: collapse; } td, th { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+a { color: var(--green); }

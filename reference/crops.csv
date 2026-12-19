@@ -1,0 +1,6 @@
+crop_id,name_en,name_si,name_ta,category,cbsl_commodity_id,is_pilot,translation_reviewed
+paddy,Paddy (rice),වී,நெல்,cereal,,true,false
+maize,Maize,බඩඉරිඟු,மக்காச்சோளம்,cereal,,true,false
+big_onion,Big onion,ලොකු ලූනු,பெரிய வெங்காயம்,vegetable,,true,false
+green_chilli,Green chilli,අමු මිරිස්,பச்சை மிளகாய்,vegetable,,true,false
+beans,Beans,බෝංචි,போஞ்சி,vegetable,,true,false

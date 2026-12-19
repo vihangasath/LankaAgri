@@ -1,0 +1,16 @@
+data/
+.env
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+node_modules/
+.next/
+.DS_Store
+ml/artifacts/
+*.egg-info/
+*.tsbuildinfo
+.claude/settings.local.json
+web/out/

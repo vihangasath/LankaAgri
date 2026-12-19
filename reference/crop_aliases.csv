@@ -1,0 +1,14 @@
+alias,crop_id
+paddy,paddy
+rice,paddy
+maize,maize
+corn,maize
+big onion,big_onion
+onion (big),big_onion
+b. onion,big_onion
+red onion,big_onion
+green chilli,green_chilli
+green chillies,green_chilli
+chillies (green),green_chilli
+beans,beans
+bean,beans

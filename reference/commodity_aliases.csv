@@ -1,0 +1,3 @@
+# Maps CBSL daily price report labels to crop ids. Fill from real report samples (never guess):
+# every row must be confirmed against a saved sample PDF in tests/sources/fixtures/.
+alias,commodity_id,crop_id,confirmed_from_sample

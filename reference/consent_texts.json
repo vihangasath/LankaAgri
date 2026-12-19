@@ -1,0 +1,31 @@
+{
+  "version": "v0-draft",
+  "legal_review": "PENDING",
+  "language_review": "PENDING",
+  "note": "DRAFT. Must be reviewed by a Sri Lankan lawyer and native Sinhala/Tamil speakers before any real farmer data is collected. Do not ship as is.",
+  "purposes": {
+    "farm_record": {
+      "required_for": "saving your planting, harvest and sales records",
+      "en": "Save my farm records. The app will store what I enter (crop, area, dates, harvest, sales and prices) and the division where my farm is. Only I can see them. I can delete them any time.",
+      "si": "මගේ ගොවිපළ වාර්තා සුරකින්න. මා ඇතුළත් කරන දේ (බෝගය, ප්‍රමාණය, දින, අස්වැන්න, විකිණීම් සහ මිල) සහ මගේ ගොවිපළ පිහිටි කොට්ඨාසය යෙදුම ගබඩා කරයි. ඒවා දැකිය හැක්කේ මට පමණි. මට ඕනෑම වේලාවක ඒවා මකා දැමිය හැක.",
+      "ta": "எனது பண்ணைப் பதிவுகளைச் சேமிக்கவும். நான் உள்ளிடும் தகவல்களையும் (பயிர், பரப்பளவு, திகதிகள், அறுவடை, விற்பனை, விலை) எனது பண்ணை உள்ள பிரிவையும் செயலி சேமிக்கும். அவற்றை நான் மட்டுமே பார்க்க முடியும். எப்போது வேண்டுமானாலும் அவற்றை நீக்கலாம்."
+    },
+    "aggregate_research": {
+      "required_for": "nothing; optional",
+      "en": "Use my records anonymously. My numbers may be combined with those of at least 4 other farmers to show fair prices and yields for my district. My name, phone number and exact location are never shown. Data is never sold.",
+      "si": "මගේ වාර්තා නිර්නාමිකව භාවිත කරන්න. මගේ දිස්ත්‍රික්කයේ සාධාරණ මිල සහ අස්වනු පෙන්වීමට මගේ අගයන් තවත් අවම වශයෙන් ගොවීන් 4 දෙනෙකුගේ අගයන් සමඟ එක් කළ හැක. මගේ නම, දුරකථන අංකය සහ නිවැරදි ස්ථානය කිසිවිටෙක නොපෙන්වයි. දත්ත කිසිවිටෙක විකුණන්නේ නැත.",
+      "ta": "எனது பதிவுகளை பெயர் குறிப்பிடாமல் பயன்படுத்தவும். எனது மாவட்டத்தின் நியாயமான விலை, விளைச்சலைக் காட்ட, எனது எண்கள் குறைந்தது 4 வேறு விவசாயிகளின் எண்களுடன் இணைக்கப்படலாம். எனது பெயர், தொலைபேசி எண், துல்லியமான இடம் ஒருபோதும் காட்டப்படாது. தரவு ஒருபோதும் விற்கப்படாது."
+    },
+    "notifications": {
+      "required_for": "nothing; optional",
+      "en": "Send me alerts (heavy rain, heat, season reminders) on my phone.",
+      "si": "මගේ දුරකථනයට ඇඟවීම් (අධික වැසි, අධික උෂ්ණත්වය, කන්න මතක් කිරීම්) එවන්න.",
+      "ta": "எனது தொலைபேசிக்கு எச்சரிக்கைகளை (கனமழை, வெப்பம், பருவ நினைவூட்டல்கள்) அனுப்பவும்."
+    }
+  },
+  "withdrawal": {
+    "en": "You can withdraw any permission or delete your account in Settings at any time.",
+    "si": "ඔබට ඕනෑම වේලාවක සැකසුම් තුළින් ඕනෑම අවසරයක් ඉවත් කර ගැනීමට හෝ ඔබගේ ගිණුම මකා දැමීමට හැක.",
+    "ta": "அமைப்புகளில் எப்போது வேண்டுமானாலும் எந்த அனுமதியையும் திரும்பப் பெறலாம் அல்லது கணக்கை நீக்கலாம்."
+  }
+}

@@ -1,0 +1,26 @@
+district_id,province_id,name_en,name_si,name_ta,is_pilot,lat,lon,area_km2,pcode_verified
+LKA.001.001,LKA.001,Colombo,කොළඹ,கொழும்பு,false,6.84778,80.02864,684.98,true
+LKA.001.002,LKA.001,Gampaha,ගම්පහ,கம்பஹா,false,7.11873,80.02093,1416.06,true
+LKA.001.003,LKA.001,Kalutara,කඵතර,களுத்துறை,false,6.57558,80.13455,1646.0,true
+LKA.002.001,LKA.002,Kandy,මහනුවර,கண்டி,false,7.21503,80.64056,1926.21,true
+LKA.002.002,LKA.002,Matale,මාතලේ,மாத்தளை,true,7.6979,80.66033,2057.15,true
+LKA.002.003,LKA.002,Nuwara Eliya,නුවරඑළිය,நுவரேலியா,false,7.01328,80.75704,1743.47,true
+LKA.003.001,LKA.003,Galle,ගාල්ල,காலி,false,6.20426,80.23096,1612.09,true
+LKA.003.002,LKA.003,Matara,මාතර,மாத்தறை,false,6.15844,80.51948,1305.24,true
+LKA.003.003,LKA.003,Hambantota,හම්බන්තොට,அம்பாந்தோட்டை,false,6.27592,81.17794,2622.63,true
+LKA.004.001,LKA.004,Jaffna,යාපනය,யாழ்ப்பாணம்,false,9.64395,79.90832,1090.37,true
+LKA.004.002,LKA.004,Mannar,මන්නාරම,மன்னார்,false,8.8809,80.16334,2011.5,true
+LKA.004.003,LKA.004,Vavuniya,වවුනියා,வவுனியா,false,8.83615,80.48643,1933.53,true
+LKA.004.004,LKA.004,Mullaitivu,මුලතිවු,முல்லைத்தீவு,false,9.18097,80.52649,2679.17,true
+LKA.004.005,LKA.004,Kilinochchi,කිලිනොච්චි,கிளிநொச்சி,false,9.44774,80.386,1317.95,true
+LKA.005.001,LKA.005,Batticaloa,මඩකලපුව,மட்டக்களப்பு,false,7.8342,81.40985,2620.28,true
+LKA.005.002,LKA.005,Ampara,අම්පාර,அம்பாறை,false,7.12482,81.68547,4474.47,true
+LKA.005.003,LKA.005,Trincomalee,ත්‍රිකුණාමළය,திருகோணமலை,false,8.56827,81.06291,2689.41,true
+LKA.006.001,LKA.006,Kurunegala,කුරුණෑගල,குருநாகல்,false,7.72795,80.25743,4902.68,true
+LKA.006.002,LKA.006,Puttalam,පුත්තලම,புத்தளம்,false,7.91619,79.91289,3158.28,true
+LKA.007.001,LKA.007,Anuradhapura,අනුරාධපුර,அனுராதபுரம்,true,8.3694,80.43987,7213.16,true
+LKA.007.002,LKA.007,Polonnaruwa,පොළොන්නරුව,பொலன்னறுவை,false,7.99389,81.05057,3466.96,true
+LKA.008.001,LKA.008,Badulla,බදුල්ල,பதுளை,true,7.08202,81.08872,2869.67,true
+LKA.008.002,LKA.008,Monaragala,මොණරාගල,மொணராகலை,false,6.8726,81.3707,5753.61,true
+LKA.009.001,LKA.009,Ratnapura,රත්නපුර,இரத்தினபுரம்,false,6.57988,80.59,3284.67,true
+LKA.009.002,LKA.009,Kegalle,කෑගල්ල,கேகாலை,false,7.11289,80.32145,1656.63,true

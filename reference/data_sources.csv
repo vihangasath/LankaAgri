@@ -1,0 +1,9 @@
+source_id,name,publisher,url,licence,access_type,update_cadence,max_staleness_days,notes
+openmeteo_archive,Open-Meteo Historical Weather API,Open-Meteo (ERA5-based),https://open-meteo.com/en/docs/historical-weather-api,CC BY 4.0 (non-commercial free tier),api,daily,5,Commercial use needs a paid plan
+openmeteo_forecast,Open-Meteo Forecast API,Open-Meteo,https://open-meteo.com/en/docs,CC BY 4.0 (non-commercial free tier),api,hourly,1,Fetched on demand with a 1 h cache
+enso_oni,NOAA CPC Oceanic Nino Index,NOAA CPC,https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt,public domain,download,monthly,45,
+dcs_paddy,DCS Paddy Statistics (metric units incl. Mahaweli),Department of Census and Statistics,https://www.statistics.gov.lk/Agriculture/StaticalInformation/PaddyStatistics,DCS terms (attribute),download,seasonal,240,PDF per season; seasons before 2015 not parsed yet
+hdx_admin,Sri Lanka Subnational Administrative Boundaries,OCHA / Survey Department via HDX,https://data.humdata.org/dataset/cod-ab-lka,CC BY-IGO,download,rarely,3650,Spine of the location table
+cbsl_daily_prices,CBSL Daily Price Report,Central Bank of Sri Lanka,https://www.cbsl.gov.lk,CBSL terms,manual,daily,3,Automated access returns 403 - manual download needed
+chirps,CHIRPS daily rainfall,Climate Hazards Center UCSB,https://www.chc.ucsb.edu/data/chirps,open,download,monthly,45,Not started
+farmer_reports,Farmer reports (own),Lanka Agri,,private,app,daily,1,Only k>=5 aggregates are public

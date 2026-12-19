@@ -1,0 +1,4 @@
+adm1_pcode,adm1_name,adm1_name1,adm1_name2,adm1_name3,adm1_type,adm1_srcid,adm0_pcode,adm0_name,adm0_name1,adm0_name2,adm0_name3,adm0_type,adm0_srcid,version,updated,valid_from,valid_to,lang,lang1,lang2,lang3,area_sqkm,level
+LKA.001,Western,බස්නාහිර පළාත,மேல் மாகாணம்,,,LK1,LKA,Sri Lanka,,,,,271,1,2026-12-18,2022-08-16,,en,si,ta,,3749.039424959577,1
+LKA.002,Central,මධ්‍යම පළාත,மத்திய மாகாணம்,,,LK2,LKA,Sri Lanka,,,,,271,1,2026-12-18,2022-08-16,,en,si,ta,,5731.248690508784,1
+LKA.003,Southern,දකුණු පළාත,தென் மாகாணம்,,,LK3,LKA,Sri Lanka,,,,,271,1,2026-12-18,2022-08-16,,en,si,ta,,5543.957463638723,1

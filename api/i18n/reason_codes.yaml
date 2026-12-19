@@ -1,0 +1,7 @@
+# Reason / hint / message codes (docs/06). The web client holds the translated sentences (web/messages/*.json);
+# this file is the canonical list so API and client stay in sync (tests/api/test_codes.py checks it).
+reasons: [NOT_COVERED, AEZ_RECOMMENDED, AEZ_POSSIBLE, AEZ_NOT_RECOMMENDED, TEMP_BELOW_OPT, TEMP_ABOVE_OPT,
+  RAIN_BELOW_OPT, RAIN_ABOVE_OPT, OUTLOOK_BELOW_NORMAL_RAIN, SOW_WINDOW_CLOSED]
+hints: [HEAVY_RAIN, RAIN_DELAY_FERTILIZER, HEAT, HIGH_WIND]
+messages: [ASK_AI_OFFICER, NO_DATA, LOCATION_IS_DISTRICT_APPROX, DISCLAIMER,
+  DISTRICT_AVERAGE_NOT_YOUR_FARM, FARMER_REPORTED_NOT_OFFICIAL]
