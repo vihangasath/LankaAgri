@@ -6,6 +6,7 @@ import { ArrowRight, CardArt, HeroArt, InfoIcon, TerraceArt, WarnIcon, WeatherIc
 import { api, type CropsResponse, type Forecast, type Location } from "@/lib/api";
 import { localName, useI18n } from "@/lib/i18n";
 
+const CROP_PHOTOS: Record<string, string> = { big_onion: "/photos/onion.jpg", paddy: "/photos/hero-paddy.jpg" };
 const LOCALES = { en: "en-GB", si: "si-LK", ta: "ta-LK" } as const;
 
 export default function Home() {
@@ -166,7 +167,7 @@ export default function Home() {
               <div className="cards">
                 {crops.crops.map((c, i) => (
                   <Link key={c.crop_id} href={`/crops/${c.crop_id}`} className="card">
-                    <CardArt kind={(["recommended", "possible", "not_recommended"].includes(c.level) ? c.level : "not_covered") as "recommended"} seed={i} />
+                    <CardArt photo={CROP_PHOTOS[c.crop_id]} kind={(["recommended", "possible", "not_recommended"].includes(c.level) ? c.level : "not_covered") as "recommended"} seed={i} />
                     <div className="card-body">
                       <span className={`card-label ${c.level}`}>{t(`level_${c.level}`)}</span>
                       <h3 className="card-title">{localName(c, lang)}</h3>
@@ -191,6 +192,8 @@ export default function Home() {
               <a className="btn btn-primary" href="#season">{t("tileLink")}</a>
             </article>
             <article className="tile tile-lime">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="tile-photo" src="/photos/market.jpg" alt="" loading="lazy" />
               <span className="tile-num">{t("labelMoney")}</span>
               <h3>{t("tileMoneyTitle")}</h3>
               <p>{t("tileMoneyText")}</p>

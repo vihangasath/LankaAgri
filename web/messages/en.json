@@ -1,5 +1,5 @@
 {
-  "appName": "Lanka Agri Advisor",
+  "appName": "Govi Mithuru",
   "language": "Language",
   "chooseDistrict": "Choose your district",
   "districtNote": "Weather is for a point inside the selected area. Crop advice is not yet specific to your zone.",
@@ -57,7 +57,7 @@
   "navLanguage": "Language",
   "openMenu": "Open menu",
   "closeMenu": "Close menu",
-  "heroEyebrow": "Lanka Agri Advisor",
+  "heroEyebrow": "Govi Mithuru",
   "heroA": "Farming advice for",
   "heroEm": "your own",
   "heroB": "land",
@@ -144,5 +144,6 @@
   "crop_big_onion": "Big onion",
   "crop_green_chilli": "Green chilli",
   "crop_beans": "Beans",
-  "consentDraft": "Draft wording, pending legal and language review."
+  "consentDraft": "Draft wording, pending legal and language review.",
+  "photoCredits": "Photos:"
 }
