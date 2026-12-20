@@ -25,7 +25,7 @@ export default function Reports() {
 
       <div className="container" style={{ paddingTop: 48, paddingBottom: 96 }}>
         <div className="callout" style={{ marginBottom: 24 }}>
-          <span style={{ width: 24, height: 24, display: "block" }}><InfoIcon /></span>
+          <InfoIcon />
           <p>{t("reportsSoon")}</p>
         </div>
         <form className="panel form" onSubmit={onSubmit} aria-describedby="consent">

@@ -5,6 +5,7 @@ import { Shell } from "@/components/Shell";
 import { ArrowLeft, HeroArt, InfoIcon } from "@/components/art";
 import { api, type CropRow, type Fertilizer } from "@/lib/api";
 import { CROP_PHOTOS, PHOTO } from "@/lib/photos";
+import { storage } from "@/lib/storage";
 import { localName, useI18n } from "@/lib/i18n";
 
 export default function CropDetail({ params }: { params: Promise<{ cropId: string }> }) {
@@ -15,7 +16,7 @@ export default function CropDetail({ params }: { params: Promise<{ cropId: strin
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    const loc = localStorage.getItem("location") ?? "";
+    const loc = storage.get("location") ?? "";
     api.fertilizer(cropId, loc).then(setFert).catch(() => setError(true));
     if (loc) api.crops(loc).then((r) => setCrop(r.crops.find((c) => c.crop_id === cropId) ?? null)).catch(() => undefined);
   }, [cropId]);
@@ -30,7 +31,7 @@ export default function CropDetail({ params }: { params: Promise<{ cropId: strin
       <section className="hero hero-compact">
         <HeroArt compact photo={CROP_PHOTOS[cropId] ?? PHOTO.hills} />
         <div className="container hero-in">
-          <Link href="/#season" className="crumb"><span style={{ width: 18, height: 18, display: "block" }}><ArrowLeft /></span>{t("backHome")}</Link>
+          <Link href="/#season" className="crumb"><ArrowLeft />{t("backHome")}</Link>
           <p className="eyebrow">{t("cropEyebrow")}</p>
           <h1 className="display">{name}</h1>
         </div>
@@ -43,7 +44,7 @@ export default function CropDetail({ params }: { params: Promise<{ cropId: strin
           {error && <p role="alert" className="notice">{t("error")}</p>}
           {!fert && !error && <div className="skeleton" style={{ height: 160 }} aria-busy="true" />}
           {fert?.available === false && (
-            <div className="callout"><span style={{ width: 24, height: 24, display: "block" }}><InfoIcon /></span><p>{t(fert.message_code)}</p></div>
+            <div className="callout"><InfoIcon /><p>{t(fert.message_code)}</p></div>
           )}
           {fert?.available && (
             <>
@@ -74,7 +75,7 @@ export default function CropDetail({ params }: { params: Promise<{ cropId: strin
         </section>
 
         <div className="callout" style={{ marginTop: 24 }}>
-          <span style={{ width: 24, height: 24, display: "block" }}><InfoIcon /></span>
+          <InfoIcon />
           <p>{t("disclaimer")}</p>
         </div>
       </div>

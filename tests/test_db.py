@@ -1,5 +1,7 @@
 """Integration tests against the local PostGIS container (skipped when the DB is not running)."""
 
+from typing import Any
+
 import psycopg
 import pytest
 from agri_pipelines.load import postgres as pg
@@ -16,7 +18,7 @@ def conn():  # type: ignore[no-untyped-def]
     c.close()
 
 
-def _fails(conn, sql: str, params: tuple = ()) -> bool:  # type: ignore[no-untyped-def]
+def _fails(conn: psycopg.Connection, sql: str, params: tuple[Any, ...] = ()) -> bool:
     try:
         with conn.cursor() as cur:
             cur.execute(sql, params)

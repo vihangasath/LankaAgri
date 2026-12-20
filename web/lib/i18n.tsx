@@ -1,34 +1,33 @@
 "use client";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { storage } from "@/lib/storage";
 import en from "@/messages/en.json";
 import si from "@/messages/si.json";
 import ta from "@/messages/ta.json";
 
 export type Lang = "en" | "si" | "ta";
 type Messages = typeof en;
-export type MessageKey = keyof Messages;
 const all: Record<Lang, Messages> = { en, si, ta };
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: string) => string };
 const I18nContext = createContext<Ctx | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  const [lang, setLang] = useState<Lang>("en");
   useEffect(() => {
-    const saved = localStorage.getItem("lang");
-    if (saved === "si" || saved === "ta" || saved === "en") {
-      setLangState(saved);
-      document.documentElement.lang = saved;
-    }
+    const saved = storage.get("lang");
+    if (saved === "si" || saved === "ta" || saved === "en") setLang(saved);
   }, []);
-  const setLang = (l: Lang) => {
-    localStorage.setItem("lang", l);
-    document.documentElement.lang = l;
-    setLangState(l);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+  const choose = (l: Lang) => {
+    setLang(l); // state first: remembering the choice is best-effort
+    storage.set("lang", l);
   };
   // Unknown keys fall back to English, then to the key itself (visible in dev so gaps are noticed).
   const t = (k: string) => (all[lang] as Record<string, string>)[k] ?? (all.en as Record<string, string>)[k] ?? k;
-  return <I18nContext.Provider value={{ lang, setLang, t }}>{children}</I18nContext.Provider>;
+  return <I18nContext.Provider value={{ lang, setLang: choose, t }}>{children}</I18nContext.Provider>;
 }
 
 export function useI18n(): Ctx {

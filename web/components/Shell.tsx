@@ -48,7 +48,7 @@ export function Shell({ children }: { children: ReactNode }) {
             </div>
             <button type="button" className="menu-btn" aria-expanded={open} aria-controls="mobile-nav"
               aria-label={open ? t("closeMenu") : t("openMenu")} onClick={() => setOpen(!open)}>
-              <span style={{ width: 24, height: 24, display: "block" }}>{open ? <CloseIcon /> : <MenuIcon />}</span>
+              {open ? <CloseIcon /> : <MenuIcon />}
             </button>
           </div>
         </div>

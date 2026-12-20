@@ -1,5 +1,6 @@
 import uuid
 from datetime import date
+from typing import Any
 
 import pandas as pd
 import psycopg
@@ -12,8 +13,13 @@ from api.services import aggregates, reports, units
 CROPS = {"paddy", "maize", "big_onion", "green_chilli", "beans"}
 
 
-def _r(**kw):  # type: ignore[no-untyped-def]
-    base = {"report_id": uuid.uuid4(), "farm_id": uuid.uuid4(), "season_id": "2025-YALA", "crop_id": "paddy"}
+def _r(**kw: Any) -> reports.ReportIn:
+    base: dict[str, Any] = {
+        "report_id": uuid.uuid4(),
+        "farm_id": uuid.uuid4(),
+        "season_id": "2025-YALA",
+        "crop_id": "paddy",
+    }
     return reports.ReportIn(**(base | kw))
 
 

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import csv
 import json
 from datetime import date
 
@@ -37,11 +36,6 @@ def build_seasons() -> None:
     """Regenerate reference/seasons.csv."""
     seasons.write_csv()
     typer.echo("wrote reference/seasons.csv")
-
-
-def _pilot_districts() -> list[dict[str, str]]:
-    with (config.REFERENCE / "districts.csv").open() as f:
-        return [r for r in csv.DictReader(f) if r["is_pilot"] == "true"]
 
 
 @app.command("run")
