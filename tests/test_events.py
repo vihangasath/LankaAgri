@@ -60,7 +60,9 @@ def test_store_pending_then_approve() -> None:
         assert ev.store(conn, e) == len(e)
         with conn.cursor() as cur:
             cur.execute("SELECT event_id, review_status FROM evt.events ORDER BY event_id DESC LIMIT 1")
-            eid, status = cur.fetchone()
+            row = cur.fetchone()
+            assert row is not None
+            eid, status = row
             assert status == "pending"
             ev.approve(conn, eid, "tester")
             cur.execute("SELECT review_status, reviewed_by FROM evt.events WHERE event_id = %s", (eid,))

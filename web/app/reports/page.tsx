@@ -2,6 +2,7 @@
 import { useState, type FormEvent } from "react";
 import { Shell } from "@/components/Shell";
 import { HeroArt, InfoIcon } from "@/components/art";
+import { PHOTO } from "@/lib/photos";
 import { useI18n } from "@/lib/i18n";
 
 const CROPS = ["paddy", "maize", "big_onion", "green_chilli", "beans"];
@@ -14,7 +15,7 @@ export default function Reports() {
   return (
     <Shell>
       <section className="hero hero-compact">
-        <HeroArt compact />
+        <HeroArt compact photo={PHOTO.tea} />
         <div className="container hero-in">
           <p className="eyebrow">{t("labelReports")}</p>
           <h1 className="display">{t("reportsTitle")}</h1>
@@ -24,7 +25,7 @@ export default function Reports() {
 
       <div className="container" style={{ paddingTop: 48, paddingBottom: 96 }}>
         <div className="callout" style={{ marginBottom: 24 }}>
-          <span style={{ width: 24, height: 24, display: "block" }}><InfoIcon /></span>
+          <InfoIcon />
           <p>{t("reportsSoon")}</p>
         </div>
         <form className="panel form" onSubmit={onSubmit} aria-describedby="consent">

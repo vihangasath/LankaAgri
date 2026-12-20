@@ -29,7 +29,7 @@ def test_missing_days_give_nan_not_guess() -> None:
     d = _daily([1.0] * 90)
     d.iloc[10:30, 0] = np.nan  # 20 missing days > 5 %
     f = sf.season_features(d, date(2024, 10, 1), date(2024, 12, 29))
-    assert f["complete"] is False and np.isnan(f["rain_total_mm"])  # type: ignore[arg-type]
+    assert f["complete"] is False and np.isnan(f["rain_total_mm"])
 
 
 def test_onset_found_and_rejected_by_dry_spell() -> None:

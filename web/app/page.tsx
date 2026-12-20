@@ -2,11 +2,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
-import { ArrowRight, CardArt, HeroArt, InfoIcon, TerraceArt, WarnIcon, WeatherIcon } from "@/components/art";
+import { ArrowRight, CardArt, HeroArt, InfoIcon, WarnIcon, WeatherIcon } from "@/components/art";
+import { Photo } from "@/components/Photo";
+import { CROP_PHOTOS, PHOTO } from "@/lib/photos";
 import { api, type CropsResponse, type Forecast, type Location } from "@/lib/api";
+import { storage } from "@/lib/storage";
 import { localName, useI18n } from "@/lib/i18n";
 
-const CROP_PHOTOS: Record<string, string> = { big_onion: "/photos/onion.jpg", paddy: "/photos/hero-paddy.jpg" };
 const LOCALES = { en: "en-GB", si: "si-LK", ta: "ta-LK" } as const;
 
 export default function Home() {
@@ -23,7 +25,7 @@ export default function Home() {
   useEffect(() => {
     api.districts().then((l) => {
       setDistricts(l);
-      const saved = localStorage.getItem("district");
+      const saved = storage.get("district");
       if (saved && l.some((x) => x.location_id === saved)) setDistrictId(saved);
     }).catch(() => setError(true));
   }, []);
@@ -32,18 +34,18 @@ export default function Home() {
     setDivisionId("");
     setDivisions([]);
     if (!districtId) return;
-    localStorage.setItem("district", districtId);
+    storage.set("district", districtId);
     api.divisions(districtId).then((d) => {
       setDivisions(d);
-      const saved = localStorage.getItem("division");
+      const saved = storage.get("division");
       if (saved && d.some((x) => x.location_id === saved)) setDivisionId(saved);
     }).catch(() => setError(true));
   }, [districtId]);
 
   useEffect(() => {
     if (!locId) { setForecast(null); setCrops(null); return; }
-    localStorage.setItem("location", locId);
-    if (divisionId) localStorage.setItem("division", divisionId); else localStorage.removeItem("division");
+    storage.set("location", locId);
+    if (divisionId) storage.set("division", divisionId); else storage.remove("division");
     setError(false); setForecast(null); setCrops(null);
     api.forecast(locId).then(setForecast).catch(() => setError(true));
     api.crops(locId).then(setCrops).catch(() => setError(true));
@@ -140,7 +142,7 @@ export default function Home() {
                 <div className="alerts">
                   {forecast.hints.map((h, i) => (
                     <div className={`alert ${h.code === "RAIN_DELAY_FERTILIZER" ? "" : "warn"}`} key={i} role="status">
-                      <span style={{ width: 22, height: 22, display: "block" }}>{h.code === "RAIN_DELAY_FERTILIZER" ? <InfoIcon /> : <WarnIcon />}</span>
+                      {h.code === "RAIN_DELAY_FERTILIZER" ? <InfoIcon /> : <WarnIcon />}
                       <span>{t(`hint_${h.code}`)} ({new Date(h.date).toLocaleDateString(LOCALES[lang], { day: "numeric", month: "short" })})</span>
                     </div>
                   ))}
@@ -172,7 +174,7 @@ export default function Home() {
                       <span className={`card-label ${c.level}`}>{t(`level_${c.level}`)}</span>
                       <h3 className="card-title">{localName(c, lang)}</h3>
                       <ul className="reasons">{c.reasons.map((r) => <li key={r}>{t(`reason_${r}`)}</li>)}</ul>
-                      <span className="card-link">{t("viewCrop")} <span style={{ width: 18, height: 18, display: "block" }}><ArrowRight /></span></span>
+                      <span className="card-link">{t("viewCrop")} <ArrowRight /></span>
                     </div>
                   </Link>
                 ))}
@@ -186,20 +188,21 @@ export default function Home() {
         <section className="section" id="tools">
           <div className="tiles">
             <article className="tile tile-dark">
+              <Photo className="tile-photo" src={PHOTO.terrace} />
               <span className="tile-num">{t("labelFertilizer")}</span>
               <h3>{t("tileFertTitle")}</h3>
               <p>{t("tileFertText")}</p>
               <a className="btn btn-primary" href="#season">{t("tileLink")}</a>
             </article>
             <article className="tile tile-lime">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="tile-photo" src="/photos/market.jpg" alt="" loading="lazy" />
+              <Photo className="tile-photo" src={PHOTO.market} />
               <span className="tile-num">{t("labelMoney")}</span>
               <h3>{t("tileMoneyTitle")}</h3>
               <p>{t("tileMoneyText")}</p>
               <a className="btn btn-primary" href="#season">{t("tileLink")}</a>
             </article>
             <article className="tile tile-white">
+              <Photo className="tile-photo" src={PHOTO.tea} />
               <span className="tile-num">{t("labelReports")}</span>
               <h3>{t("tileReportTitle")}</h3>
               <p>{t("tileReportText")}</p>
@@ -219,7 +222,9 @@ export default function Home() {
                 <li><div><h3>{t("how3T")}</h3><p>{t("how3D")}</p></div></li>
               </ol>
             </div>
-            <div className="split-art"><TerraceArt /></div>
+            <div className="split-art">
+              <Photo src={PHOTO.hills} />
+            </div>
           </div>
         </section>
 

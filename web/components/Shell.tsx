@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { useI18n, type Lang } from "@/lib/i18n";
+import { CREDITS } from "@/lib/photos";
 import { CloseIcon, LogoMark, MenuIcon } from "@/components/art";
 
 const LANGS: { code: Lang; label: string; name: string }[] = [
@@ -29,7 +30,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="header-in">
           <Link href="/" className="brand" onClick={() => setOpen(false)}>
             <LogoMark />
-            <span className="brand-name" lang="si">ගොවි මිතුරු</span>
+            <span className="brand-name">{t("appName")}</span>
           </Link>
           <nav className="nav" aria-label="Main">
             {links.map((l) => (
@@ -47,7 +48,7 @@ export function Shell({ children }: { children: ReactNode }) {
             </div>
             <button type="button" className="menu-btn" aria-expanded={open} aria-controls="mobile-nav"
               aria-label={open ? t("closeMenu") : t("openMenu")} onClick={() => setOpen(!open)}>
-              <span style={{ width: 24, height: 24, display: "block" }}>{open ? <CloseIcon /> : <MenuIcon />}</span>
+              {open ? <CloseIcon /> : <MenuIcon />}
             </button>
           </div>
         </div>
@@ -66,7 +67,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="container">
           <div className="footer-grid">
             <div>
-              <Link href="/" className="brand"><LogoMark /><span className="brand-name" lang="si">ගොවි මිතුරු</span></Link>
+              <Link href="/" className="brand"><LogoMark /><span className="brand-name">{t("appName")}</span></Link>
               <p className="footer-tag">{t("footerTagline")}</p>
             </div>
             <div>
@@ -90,12 +91,14 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="disclaimer">
             <strong>{t("disclaimer")}</strong>
             <span>{t("rights")}</span>
-            <span>
-              {t("photoCredits")}{" "}
-              <a href="https://commons.wikimedia.org/wiki/File:Paddy_field_in_Sammanthurai,_Ampara,_Sri_Lanka.JPG" target="_blank" rel="noopener noreferrer">Anton Croos (CC BY-SA 3.0)</a>,{" "}
-              <a href="https://commons.wikimedia.org/wiki/File:Onion_farm_is_ready_for_harvest.jpg" target="_blank" rel="noopener noreferrer">Theepan1410 (CC BY-SA 4.0)</a>,{" "}
-              <a href="https://commons.wikimedia.org/wiki/File:Sri_Lanka_Kandy_Market.jpg" target="_blank" rel="noopener noreferrer">Angelo Juan Ramos (CC BY 2.0)</a> · Wikimedia Commons
-            </span>
+            <details className="credits">
+              <summary>{t("photoCredits")} Wikimedia Commons</summary>
+              <ul>
+                {CREDITS.map((c) => (
+                  <li key={c.src}><a href={c.page} target="_blank" rel="noopener noreferrer">{c.author}</a> · {c.license}</li>
+                ))}
+              </ul>
+            </details>
             <span>© {new Date().getFullYear()} {t("appName")}</span>
           </div>
         </div>

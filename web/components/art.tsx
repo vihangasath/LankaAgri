@@ -1,21 +1,28 @@
 /* Inline SVG illustrations and icons. No photographs are used so nothing here is a claim about real places. */
 import type { ReactNode } from "react";
+import { Photo } from "@/components/Photo";
 
 /** Brand mark: the ripened-paddy plant supplied by the project owner (recoloured, mirrored, ringed). */
 export function LogoMark() {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img className="brand-mark" src="/logo-mark.png" alt="" width={44} height={44} />;
+  return <Photo className="brand-mark" src="/logo-mark.png" width={44} height={44} loading="eager" />;
 }
 
 /** Rows of crops in a field (top right), under a deep-green curved edge, as on the reference design. */
-export function HeroArt({ compact = false }: { compact?: boolean }) {
+export function HeroArt({ compact = false, photo }: { compact?: boolean; photo?: string }) {
   if (compact) {
     return (
-      <svg className="hero-art" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <svg className="hero-art" viewBox="0 0 1440 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="fade" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#357342" stopOpacity="1" />
+            <stop offset=".4" stopColor="#357342" stopOpacity=".94" />
+            <stop offset="1" stopColor="#357342" stopOpacity="0" />
+          </linearGradient>
+        </defs>
         <rect width="1440" height="400" fill="#357342" />
-        <path d="M700 0 C 900 120 1100 260 1440 250 V0Z" fill="#3f8650" opacity=".55" />
-        <path d="M900 0 C 1050 100 1200 190 1440 180 V0Z" fill="#9fcf7a" opacity=".35" />
-        <path d="M0 400 C 400 380 1000 300 1440 330 V400Z" fill="#f5f9ed" opacity=".0" />
+        {photo && <image className="hero-photo" href={photo} x="380" y="0" width="1060" height="400" preserveAspectRatio="xMidYMid slice" />}
+        {photo && <rect x="378" width="1064" height="400" fill="url(#fade)" />}
+        <path d="M900 0 C 1050 100 1200 190 1440 180 V0Z" fill="#9fcf7a" opacity=".3" />
       </svg>
     );
   }
@@ -41,8 +48,7 @@ const PALETTE: Record<ArtKind, [string, string, string]> = {
 /** Small abstract field illustration for crop cards, tinted by suitability. */
 export function CardArt({ kind = "recommended", seed = 0, photo }: { kind?: ArtKind; seed?: number; photo?: string }) {
   if (photo) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <div className="card-art"><img src={photo} alt="" loading="lazy" className="card-photo" /></div>;
+    return <div className="card-art"><Photo src={photo} className="card-photo" /></div>;
   }
   const [a, b, c] = PALETTE[kind];
   const shift = (seed * 37) % 60;
@@ -60,24 +66,6 @@ export function CardArt({ kind = "recommended", seed = 0, photo }: { kind?: ArtK
   );
 }
 
-/** Large split illustration for the "how it works" block. */
-export function TerraceArt() {
-  return (
-    <svg viewBox="0 0 600 450" role="img" aria-label="">
-      <rect width="600" height="450" fill="#d9efdc" />
-      <circle cx="470" cy="90" r="46" fill="#fff6c9" />
-      <path d="M0 210 Q150 130 300 190 T600 160 V450 H0Z" fill="#2f6f3b" />
-      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-        <path key={i} d={`M0 ${230 + i * 32} Q300 ${190 + i * 32 - i * 4} 600 ${230 + i * 32}`}
-          fill="none" stroke={i % 2 ? "#bde588" : "#8fc45a"} strokeWidth={10 + i * 2} strokeLinecap="round" opacity=".9" />
-      ))}
-      <path d="M300 330 v-80" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
-      <path d="M300 280c-30 0-48-18-48-48 30 0 48 18 48 48Z" fill="#fff" />
-      <path d="M300 258c0-30 18-48 48-48 0 30-18 48-48 48Z" fill="#bde588" />
-    </svg>
-  );
-}
-
 const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 function Icon({ children, className }: { children: ReactNode; className?: string }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" className={className} {...stroke}>{children}</svg>;
@@ -88,7 +76,6 @@ export const MenuIcon = () => <Icon><path d="M4 7h16M4 12h16M4 17h16" /></Icon>;
 export const CloseIcon = () => <Icon><path d="M6 6l12 12M18 6 6 18" /></Icon>;
 export const InfoIcon = () => <Icon><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></Icon>;
 export const WarnIcon = () => <Icon><path d="M12 3 2 20h20L12 3Z" /><path d="M12 10v4M12 17h.01" /></Icon>;
-export const PinIcon = () => <Icon><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" /><circle cx="12" cy="10" r="2.5" /></Icon>;
 
 export function WeatherIcon({ rain, hot }: { rain: number | null; hot: boolean }) {
   const r = rain ?? 0;
