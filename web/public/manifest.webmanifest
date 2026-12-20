@@ -1,3 +1,3 @@
-{ "name": "Lanka Agri Advisor", "short_name": "LankaAgri", "start_url": "/", "display": "standalone",
+{ "name": "ගොවි මිතුරු", "short_name": "ගොවි මිතුරු", "start_url": "/", "display": "standalone",
   "background_color": "#f5f9ed", "theme_color": "#357342",
-  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }
+  "icons": [{ "src": "/logo-mark.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }] }

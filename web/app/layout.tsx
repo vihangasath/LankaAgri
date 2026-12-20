@@ -12,7 +12,7 @@ const ta = Noto_Sans_Tamil({ subsets: ["tamil"], variable: "--font-ta", display:
 const taSerif = Noto_Serif_Tamil({ subsets: ["tamil"], variable: "--font-ta-serif", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Lanka Agri Advisor",
+  title: "ගොවි මිතුරු · Govi Mithuru",
   description: "Location-specific farming guidance for Sri Lanka in Sinhala, Tamil and English.",
   manifest: "/manifest.webmanifest",
 };

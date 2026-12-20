@@ -1,21 +1,14 @@
 /* Inline SVG illustrations and icons. No photographs are used so nothing here is a claim about real places. */
 import type { ReactNode } from "react";
 
+/** Brand mark: the ripened-paddy plant supplied by the project owner (recoloured, mirrored, ringed). */
 export function LogoMark() {
-  return (
-    <svg className="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-      <circle cx="20" cy="20" r="20" fill="#398245" />
-      <path d="M20 31V15" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M20 21c-5 0-8-3-8-8 5 0 8 3 8 8Z" fill="#bde588" />
-      <path d="M20 17c0-5 3-8 8-8 0 5-3 8-8 8Z" fill="#fff" />
-      <path d="M20 26c4 0 7-2.5 7-7-4 0-7 2.5-7 7Z" fill="#bde588" />
-    </svg>
-  );
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className="brand-mark" src="/logo-mark.png" alt="" width={44} height={44} />;
 }
 
 /** Rows of crops in a field (top right), under a deep-green curved edge, as on the reference design. */
 export function HeroArt({ compact = false }: { compact?: boolean }) {
-  const rows = Array.from({ length: 10 }, (_, i) => i);
   if (compact) {
     return (
       <svg className="hero-art" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -27,28 +20,9 @@ export function HeroArt({ compact = false }: { compact?: boolean }) {
     );
   }
   return (
-    <svg className="hero-art" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#7fbfe2" />
-          <stop offset="1" stopColor="#d9efdc" />
-        </linearGradient>
-        <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#6aa642" />
-          <stop offset="1" stopColor="#2f6b2a" />
-        </linearGradient>
-      </defs>
-      <rect width="1440" height="700" fill="url(#sky)" />
-      <circle cx="1200" cy="86" r="52" fill="#fff6c9" opacity=".95" />
-      <path d="M0 200 Q300 120 600 180 T1100 160 T1440 170 V500 H0Z" fill="#2f6f3b" />
-      <path d="M0 250 Q500 200 1000 240 T1440 220 V600 H0Z" fill="url(#field)" />
-      {rows.map((i) => {
-        const y = 250 + i * 24;
-        return (
-          <path key={i} d={`M-20 ${y + 10} Q720 ${y - 14} 1460 ${y + 6}`} fill="none"
-            stroke={i % 2 ? "#b4dc78" : "#86bb4f"} strokeWidth={2.5 + i * 0.8} opacity=".6" strokeLinecap="round" />
-        );
-      })}
+    <svg className="hero-art" viewBox="0 0 1440 700" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+      <rect width="1440" height="700" fill="#8fbfe0" />
+      <image href="/photos/hero-paddy.jpg" x="0" y="-420" width="1440" height="960" preserveAspectRatio="xMidYMid slice" />
       {/* translucent lime band + deep-green body */}
       <path d="M0 70 C 380 120 820 330 1440 330 V700 H0Z" fill="#a9d67f" opacity=".6" />
       <path d="M0 104 C 380 156 820 366 1440 364 V700 H0Z" fill="#357342" />
@@ -65,7 +39,11 @@ const PALETTE: Record<ArtKind, [string, string, string]> = {
 };
 
 /** Small abstract field illustration for crop cards, tinted by suitability. */
-export function CardArt({ kind = "recommended", seed = 0 }: { kind?: ArtKind; seed?: number }) {
+export function CardArt({ kind = "recommended", seed = 0, photo }: { kind?: ArtKind; seed?: number; photo?: string }) {
+  if (photo) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <div className="card-art"><img src={photo} alt="" loading="lazy" className="card-photo" /></div>;
+  }
   const [a, b, c] = PALETTE[kind];
   const shift = (seed * 37) % 60;
   return (

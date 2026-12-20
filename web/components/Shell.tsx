@@ -29,7 +29,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="header-in">
           <Link href="/" className="brand" onClick={() => setOpen(false)}>
             <LogoMark />
-            <span className="brand-name">{t("appName")}</span>
+            <span className="brand-name" lang="si">ගොවි මිතුරු</span>
           </Link>
           <nav className="nav" aria-label="Main">
             {links.map((l) => (
@@ -66,7 +66,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="container">
           <div className="footer-grid">
             <div>
-              <Link href="/" className="brand"><LogoMark /><span className="brand-name">{t("appName")}</span></Link>
+              <Link href="/" className="brand"><LogoMark /><span className="brand-name" lang="si">ගොවි මිතුරු</span></Link>
               <p className="footer-tag">{t("footerTagline")}</p>
             </div>
             <div>
@@ -90,6 +90,12 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="disclaimer">
             <strong>{t("disclaimer")}</strong>
             <span>{t("rights")}</span>
+            <span>
+              {t("photoCredits")}{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:Paddy_field_in_Sammanthurai,_Ampara,_Sri_Lanka.JPG" target="_blank" rel="noopener noreferrer">Anton Croos (CC BY-SA 3.0)</a>,{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:Onion_farm_is_ready_for_harvest.jpg" target="_blank" rel="noopener noreferrer">Theepan1410 (CC BY-SA 4.0)</a>,{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:Sri_Lanka_Kandy_Market.jpg" target="_blank" rel="noopener noreferrer">Angelo Juan Ramos (CC BY 2.0)</a> · Wikimedia Commons
+            </span>
             <span>© {new Date().getFullYear()} {t("appName")}</span>
           </div>
         </div>
