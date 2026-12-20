@@ -30,7 +30,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="header-in">
           <Link href="/" className="brand" onClick={() => setOpen(false)}>
             <LogoMark />
-            <span className="brand-name" lang="si">ගොවි මිතුරු</span>
+            <span className="brand-name">{t("appName")}</span>
           </Link>
           <nav className="nav" aria-label="Main">
             {links.map((l) => (
@@ -67,7 +67,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="container">
           <div className="footer-grid">
             <div>
-              <Link href="/" className="brand"><LogoMark /><span className="brand-name" lang="si">ගොවි මිතුරු</span></Link>
+              <Link href="/" className="brand"><LogoMark /><span className="brand-name">{t("appName")}</span></Link>
               <p className="footer-tag">{t("footerTagline")}</p>
             </div>
             <div>
