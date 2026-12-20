@@ -2,11 +2,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
-import { ArrowRight, CardArt, HeroArt, InfoIcon, TerraceArt, WarnIcon, WeatherIcon } from "@/components/art";
+import { ArrowRight, CardArt, HeroArt, InfoIcon, WarnIcon, WeatherIcon } from "@/components/art";
+import { CROP_PHOTOS, PHOTO } from "@/lib/photos";
 import { api, type CropsResponse, type Forecast, type Location } from "@/lib/api";
 import { localName, useI18n } from "@/lib/i18n";
 
-const CROP_PHOTOS: Record<string, string> = { big_onion: "/photos/onion.jpg", paddy: "/photos/hero-paddy.jpg" };
 const LOCALES = { en: "en-GB", si: "si-LK", ta: "ta-LK" } as const;
 
 export default function Home() {
@@ -186,6 +186,8 @@ export default function Home() {
         <section className="section" id="tools">
           <div className="tiles">
             <article className="tile tile-dark">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="tile-photo" src={PHOTO.terrace} alt="" loading="lazy" />
               <span className="tile-num">{t("labelFertilizer")}</span>
               <h3>{t("tileFertTitle")}</h3>
               <p>{t("tileFertText")}</p>
@@ -193,13 +195,15 @@ export default function Home() {
             </article>
             <article className="tile tile-lime">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="tile-photo" src="/photos/market.jpg" alt="" loading="lazy" />
+              <img className="tile-photo" src={PHOTO.market} alt="" loading="lazy" />
               <span className="tile-num">{t("labelMoney")}</span>
               <h3>{t("tileMoneyTitle")}</h3>
               <p>{t("tileMoneyText")}</p>
               <a className="btn btn-primary" href="#season">{t("tileLink")}</a>
             </article>
             <article className="tile tile-white">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="tile-photo" src={PHOTO.tea} alt="" loading="lazy" />
               <span className="tile-num">{t("labelReports")}</span>
               <h3>{t("tileReportTitle")}</h3>
               <p>{t("tileReportText")}</p>
@@ -219,7 +223,10 @@ export default function Home() {
                 <li><div><h3>{t("how3T")}</h3><p>{t("how3D")}</p></div></li>
               </ol>
             </div>
-            <div className="split-art"><TerraceArt /></div>
+            <div className="split-art">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={PHOTO.hills} alt="" loading="lazy" />
+            </div>
           </div>
         </section>
 

@@ -8,14 +8,21 @@ export function LogoMark() {
 }
 
 /** Rows of crops in a field (top right), under a deep-green curved edge, as on the reference design. */
-export function HeroArt({ compact = false }: { compact?: boolean }) {
+export function HeroArt({ compact = false, photo }: { compact?: boolean; photo?: string }) {
   if (compact) {
     return (
-      <svg className="hero-art" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <svg className="hero-art" viewBox="0 0 1440 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="fade" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#357342" stopOpacity="1" />
+            <stop offset=".4" stopColor="#357342" stopOpacity=".94" />
+            <stop offset="1" stopColor="#357342" stopOpacity="0" />
+          </linearGradient>
+        </defs>
         <rect width="1440" height="400" fill="#357342" />
-        <path d="M700 0 C 900 120 1100 260 1440 250 V0Z" fill="#3f8650" opacity=".55" />
-        <path d="M900 0 C 1050 100 1200 190 1440 180 V0Z" fill="#9fcf7a" opacity=".35" />
-        <path d="M0 400 C 400 380 1000 300 1440 330 V400Z" fill="#f5f9ed" opacity=".0" />
+        {photo && <image className="hero-photo" href={photo} x="380" y="0" width="1060" height="400" preserveAspectRatio="xMidYMid slice" />}
+        {photo && <rect x="378" width="1064" height="400" fill="url(#fade)" />}
+        <path d="M900 0 C 1050 100 1200 190 1440 180 V0Z" fill="#9fcf7a" opacity=".3" />
       </svg>
     );
   }

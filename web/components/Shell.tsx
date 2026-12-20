@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { useI18n, type Lang } from "@/lib/i18n";
+import { CREDITS } from "@/lib/photos";
 import { CloseIcon, LogoMark, MenuIcon } from "@/components/art";
 
 const LANGS: { code: Lang; label: string; name: string }[] = [
@@ -90,12 +91,14 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="disclaimer">
             <strong>{t("disclaimer")}</strong>
             <span>{t("rights")}</span>
-            <span>
-              {t("photoCredits")}{" "}
-              <a href="https://commons.wikimedia.org/wiki/File:Paddy_field_in_Sammanthurai,_Ampara,_Sri_Lanka.JPG" target="_blank" rel="noopener noreferrer">Anton Croos (CC BY-SA 3.0)</a>,{" "}
-              <a href="https://commons.wikimedia.org/wiki/File:Onion_farm_is_ready_for_harvest.jpg" target="_blank" rel="noopener noreferrer">Theepan1410 (CC BY-SA 4.0)</a>,{" "}
-              <a href="https://commons.wikimedia.org/wiki/File:Sri_Lanka_Kandy_Market.jpg" target="_blank" rel="noopener noreferrer">Angelo Juan Ramos (CC BY 2.0)</a> · Wikimedia Commons
-            </span>
+            <details className="credits">
+              <summary>{t("photoCredits")} Wikimedia Commons</summary>
+              <ul>
+                {CREDITS.map((c) => (
+                  <li key={c.src}><a href={c.page} target="_blank" rel="noopener noreferrer">{c.author}</a> · {c.license}</li>
+                ))}
+              </ul>
+            </details>
             <span>© {new Date().getFullYear()} {t("appName")}</span>
           </div>
         </div>

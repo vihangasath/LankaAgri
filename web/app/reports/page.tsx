@@ -2,6 +2,7 @@
 import { useState, type FormEvent } from "react";
 import { Shell } from "@/components/Shell";
 import { HeroArt, InfoIcon } from "@/components/art";
+import { PHOTO } from "@/lib/photos";
 import { useI18n } from "@/lib/i18n";
 
 const CROPS = ["paddy", "maize", "big_onion", "green_chilli", "beans"];
@@ -14,7 +15,7 @@ export default function Reports() {
   return (
     <Shell>
       <section className="hero hero-compact">
-        <HeroArt compact />
+        <HeroArt compact photo={PHOTO.tea} />
         <div className="container hero-in">
           <p className="eyebrow">{t("labelReports")}</p>
           <h1 className="display">{t("reportsTitle")}</h1>

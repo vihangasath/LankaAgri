@@ -4,6 +4,7 @@ import { use, useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { ArrowLeft, HeroArt, InfoIcon } from "@/components/art";
 import { api, type CropRow, type Fertilizer } from "@/lib/api";
+import { CROP_PHOTOS, PHOTO } from "@/lib/photos";
 import { localName, useI18n } from "@/lib/i18n";
 
 export default function CropDetail({ params }: { params: Promise<{ cropId: string }> }) {
@@ -27,7 +28,7 @@ export default function CropDetail({ params }: { params: Promise<{ cropId: strin
   return (
     <Shell>
       <section className="hero hero-compact">
-        <HeroArt compact />
+        <HeroArt compact photo={CROP_PHOTOS[cropId] ?? PHOTO.hills} />
         <div className="container hero-in">
           <Link href="/#season" className="crumb"><span style={{ width: 18, height: 18, display: "block" }}><ArrowLeft /></span>{t("backHome")}</Link>
           <p className="eyebrow">{t("cropEyebrow")}</p>
